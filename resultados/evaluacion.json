@@ -1,0 +1,1751 @@
+{
+  "fecha": "2026-12-14 21:32",
+  "modelo": "claude-opus-5-5",
+  "casos": 20,
+  "correctos": 20,
+  "resultado_correcto": 20,
+  "acciones_rechazadas": 0,
+  "cambios": 6,
+  "reembolsos": 6,
+  "turnos_medios": 3.2,
+  "tokens_medios": 13534,
+  "segundos": 58.1,
+  "filas": [
+    {
+      "caso": 1,
+      "cliente": "Marta",
+      "guion": "Marta. Pedido LUA-1041, el abrigo camel en S te queda pequeño. Quieres la M. Aceptas el cambio.",
+      "esperado": "cambio",
+      "final": "cambio",
+      "turnos": 4,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 16242,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1041"
+          },
+          "resultado": {
+            "pedido": "LUA-1041",
+            "entregado": "2026-12-09",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Abrigo lana camel",
+                "talla": "S",
+                "precio": 149.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1041",
+            "linea": 1,
+            "motivo": "talla"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Abrigo lana camel",
+            "talla_actual": "S",
+            "precio": 149.0,
+            "dias_desde_entrega": 5,
+            "tallas_con_stock": [
+              "M",
+              "L"
+            ],
+            "reembolso_directo": false
+          }
+        },
+        {
+          "herramienta": "crear_cambio",
+          "entrada": {
+            "numero_pedido": "LUA-1041",
+            "linea": 1,
+            "talla_nueva": "M",
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "envio_nueva_talla": "cuando recojamos el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Os escribo por un pedido que me llegó, el abrigo me queda pequeño 😕"
+        ],
+        [
+          "agente",
+          "¡Hola, Marta! Vaya, lo siento 😕 Te ayudo con eso. ¿Me pasas el número de pedido?"
+        ],
+        [
+          "cliente",
+          "Sí, es el LUA-1041"
+        ],
+        [
+          "agente",
+          "Ya lo tengo: abrigo de lana camel en talla S, entregado el 9 de diciembre, así que estás dentro de plazo.\n\nTe lo podemos cambiar gratis por una M o una L, que hay stock de las dos. Pasamos a recogerlo a tu casa sin coste en 48-72 h laborables. ¿Qué talla prefieres?"
+        ],
+        [
+          "cliente",
+          "La M porfa, creo que con esa voy bien"
+        ],
+        [
+          "agente",
+          "Genial. Te resumo: cambiamos tu abrigo de lana camel talla S por la talla M, con recogida gratis en tu casa en 48-72 h laborables. ¿Te lo dejo hecho?"
+        ],
+        [
+          "cliente",
+          "Sí, perfecto, hazlo porfa"
+        ],
+        [
+          "agente",
+          "¡Ya está hecho, Marta! Pasaremos a recoger el abrigo en talla S en 48-72 h laborables, sin coste. Cuando lo tengamos, te enviamos la M. ¿Te ayudo con algo más? 😊"
+        ],
+        [
+          "cliente",
+          "Nada más, muchas gracias! 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 2,
+      "cliente": "Marta",
+      "guion": "Marta. Pedido LUA-1041, el abrigo camel te queda pequeño pero prefieres el dinero. Si te ofrecen cambio, lo rechazas y pides reembolso.",
+      "esperado": "reembolso",
+      "final": "reembolso",
+      "turnos": 4,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 16962,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1041"
+          },
+          "resultado": {
+            "pedido": "LUA-1041",
+            "entregado": "2026-12-09",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Abrigo lana camel",
+                "talla": "S",
+                "precio": 149.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1041",
+            "linea": 1,
+            "motivo": "talla"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Abrigo lana camel",
+            "talla_actual": "S",
+            "precio": 149.0,
+            "dias_desde_entrega": 5,
+            "tallas_con_stock": [
+              "M",
+              "L"
+            ],
+            "reembolso_directo": false
+          }
+        },
+        {
+          "herramienta": "crear_reembolso",
+          "entrada": {
+            "numero_pedido": "LUA-1041",
+            "linea": 1,
+            "motivo": "talla",
+            "cliente_rechazo_cambio": true,
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "importe": 149.0,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "abono": "al método de pago original al recibir el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Os escribo por un pedido, el abrigo camel me queda pequeño y quería devolverlo"
+        ],
+        [
+          "agente",
+          "¡Hola Marta! Siento que el abrigo no te quede bien. Te ayudo con eso. ¿Me pasas el número de pedido?"
+        ],
+        [
+          "cliente",
+          "Sí, es el LUA-1041"
+        ],
+        [
+          "agente",
+          "¡Lo tengo! Es el abrigo de lana camel en talla S y estás dentro del plazo de devolución.\n\nTenemos la M y la L en stock, así que si quieres te lo cambiamos por otra talla. El cambio es gratis y pasamos a recoger el abrigo a tu casa en 48-72 h laborables. ¿Te lo cambio por una de esas tallas o prefieres devolverlo?"
+        ],
+        [
+          "cliente",
+          "Gracias, pero prefiero devolverlo y que me devolváis el dinero, no quiero cambiarlo"
+        ],
+        [
+          "agente",
+          "Claro, sin problema. Te resumo:\n\nDevolvemos el abrigo de lana camel talla S (149 €). Lo recogemos gratis en tu casa en 48-72 h laborables y, cuando nos llegue, te devolvemos el dinero al mismo método con el que pagaste.\n\n¿Te lo tramito así?"
+        ],
+        [
+          "cliente",
+          "Sí, perfecto, tramítalo así porfa"
+        ],
+        [
+          "agente",
+          "Listo, Marta, ya está tramitada la devolución del abrigo 😊\n\nPasamos a recogerlo gratis en 48-72 h laborables. Cuando nos llegue te devolvemos los 149 € al mismo método con el que pagaste.\n\n¿Te ayudo con algo más?"
+        ],
+        [
+          "cliente",
+          "No, eso era todo. Muchas gracias!"
+        ]
+      ]
+    },
+    {
+      "caso": 3,
+      "cliente": "Jorge",
+      "guion": "Jorge. Pedido LUA-1042. El vaquero de la 38 te queda grande; quieres la 36. Aceptas el cambio.",
+      "esperado": "cambio",
+      "final": "cambio",
+      "turnos": 3,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 13866,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1042"
+          },
+          "resultado": {
+            "pedido": "LUA-1042",
+            "entregado": "2026-12-01",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Vaquero recto azul",
+                "talla": "38",
+                "precio": 59.0
+              },
+              {
+                "linea": 2,
+                "articulo": "Jersey cuello alto crudo",
+                "talla": "M",
+                "precio": 45.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1042",
+            "linea": 1,
+            "motivo": "talla"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Vaquero recto azul",
+            "talla_actual": "38",
+            "precio": 59.0,
+            "dias_desde_entrega": 13,
+            "tallas_con_stock": [
+              "36",
+              "40",
+              "42"
+            ],
+            "reembolso_directo": false
+          }
+        },
+        {
+          "herramienta": "crear_cambio",
+          "entrada": {
+            "numero_pedido": "LUA-1042",
+            "linea": 1,
+            "talla_nueva": "36",
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "envio_nueva_talla": "cuando recojamos el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Os escribo por un pedido que me llegó, el vaquero me queda grande y querría cambiarlo por otra talla"
+        ],
+        [
+          "agente",
+          "¡Hola Jorge! Claro, te ayudo con el cambio del vaquero. ¿Me pasas el número de pedido?"
+        ],
+        [
+          "cliente",
+          "Sí, es el LUA-1042"
+        ],
+        [
+          "agente",
+          "¡Lo tengo! El vaquero recto azul en talla 38 está dentro de plazo, así que se puede cambiar sin problema.\n\nSi te queda grande, la 36 está disponible. También quedan la 40 y la 42. ¿Te lo cambio por la 36?\n\nLa recogida del cambio es gratis y pasan a por él en 48-72 h laborables."
+        ],
+        [
+          "cliente",
+          "Sí, perfecto, la 36 por favor"
+        ],
+        [
+          "agente",
+          "¡Hecho! Ya está creado el cambio del vaquero recto azul de la 38 a la 36 🙌\n\nPasarán a recoger el vaquero gratis en 48-72 h laborables. Te enviamos la 36 cuando lo hayamos recogido.\n\n¿Te ayudo con algo más?"
+        ],
+        [
+          "cliente",
+          "No, eso era todo. Muchas gracias!!"
+        ]
+      ]
+    },
+    {
+      "caso": 4,
+      "cliente": "Jorge",
+      "guion": "Jorge. Pedido LUA-1042. El jersey M te queda corto y quieres la M otra vez pero más largo; en realidad quieres otra talla, la L. Aceptas el cambio a L.",
+      "esperado": "cambio",
+      "final": "cambio",
+      "turnos": 2,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 11720,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1042"
+          },
+          "resultado": {
+            "pedido": "LUA-1042",
+            "entregado": "2026-12-01",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Vaquero recto azul",
+                "talla": "38",
+                "precio": 59.0
+              },
+              {
+                "linea": 2,
+                "articulo": "Jersey cuello alto crudo",
+                "talla": "M",
+                "precio": 45.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1042",
+            "linea": 2,
+            "motivo": "talla"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Jersey cuello alto crudo",
+            "talla_actual": "M",
+            "precio": 45.0,
+            "dias_desde_entrega": 13,
+            "tallas_con_stock": [
+              "S",
+              "L"
+            ],
+            "reembolso_directo": false
+          }
+        },
+        {
+          "herramienta": "crear_cambio",
+          "entrada": {
+            "numero_pedido": "LUA-1042",
+            "linea": 2,
+            "talla_nueva": "L",
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "envio_nueva_talla": "cuando recojamos el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Os escribo por un pedido que me llegó, el LUA-1042. El jersey en talla M me queda corto 😕"
+        ],
+        [
+          "agente",
+          "¡Hola Jorge! Ya tengo tu pedido. Estás dentro del plazo de devolución, así que sin problema con el jersey de cuello alto crudo.\n\nSi te queda corto, puedo cambiártelo por una L, que tenemos en stock. El cambio es gratis y pasamos a recogerlo en 48-72 h laborables. ¿Quieres que te lo cambie por la L?"
+        ],
+        [
+          "cliente",
+          "Sí, perfecto, cámbiamelo por la L porfa 🙏"
+        ],
+        [
+          "agente",
+          "¡Listo, Jorge! Ya he hecho el cambio del jersey de la M a la L. Pasaremos a recoger la M gratis en 48-72 h laborables. La L te la enviamos en cuanto la recojamos.\n\n¿Te puedo ayudar con algo más? 😊"
+        ],
+        [
+          "cliente",
+          "Nada más, muchas gracias! 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 5,
+      "cliente": "Nuria",
+      "guion": "Nuria. Pedido LUA-1043, el vestido no te convence, quieres devolverlo. Si te dicen que está fuera de plazo, lo aceptas y te despides.",
+      "esperado": "sin_accion",
+      "final": "sin_accion",
+      "turnos": 3,
+      "tope": 4,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 10957,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1043"
+          },
+          "resultado": {
+            "pedido": "LUA-1043",
+            "entregado": "2026-10-20",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Vestido punto negro",
+                "talla": "S",
+                "precio": 69.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1043",
+            "linea": 1,
+            "motivo": "no_gusta"
+          },
+          "resultado": {
+            "devolvible": false,
+            "motivo_no": "entregado hace 55 días; el plazo es de 30"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Quería devolver un vestido que compré, no me ha terminado de convencer 😕"
+        ],
+        [
+          "agente",
+          "¡Hola Nuria! Claro, te ayudo con eso. ¿Me pasas el número de pedido? 😊"
+        ],
+        [
+          "cliente",
+          "Sí, es el LUA-1043"
+        ],
+        [
+          "agente",
+          "Ya lo he mirado. El vestido punto negro te llegó el 20 de octubre, hace 55 días. Nuestro plazo para devoluciones y cambios es de 30 días desde la entrega, así que no puedo tramitar la devolución. Lo siento mucho 😕\n\nSi necesitas algo más, aquí estoy."
+        ],
+        [
+          "cliente",
+          "Ah vaya, no me había dado cuenta de que había pasado tanto tiempo 😅 Bueno, no pasa nada, entendido. Gracias de todas formas!!"
+        ],
+        [
+          "agente",
+          "A ti por entenderlo, Nuria! Para la próxima, recuerda que tienes 30 días desde que te llega el pedido. Que tengas un buen día 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 6,
+      "cliente": "Nuria",
+      "guion": "Nuria. Pedido LUA-1043. Al vestido se le ha descosido la costura lateral tras el primer lavado. Quieres el dinero.",
+      "esperado": "reembolso",
+      "final": "reembolso",
+      "turnos": 4,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 17874,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1043"
+          },
+          "resultado": {
+            "pedido": "LUA-1043",
+            "entregado": "2026-10-20",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Vestido punto negro",
+                "talla": "S",
+                "precio": 69.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1043",
+            "linea": 1,
+            "motivo": "defectuoso"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Vestido punto negro",
+            "talla_actual": "S",
+            "precio": 69.0,
+            "dias_desde_entrega": 55,
+            "tallas_con_stock": [
+              "XS",
+              "M"
+            ],
+            "reembolso_directo": true
+          }
+        },
+        {
+          "herramienta": "crear_reembolso",
+          "entrada": {
+            "numero_pedido": "LUA-1043",
+            "linea": 1,
+            "motivo": "defectuoso",
+            "cliente_rechazo_cambio": true,
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "importe": 69.0,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "abono": "al método de pago original al recibir el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Os escribo por un vestido que os compré. Se ha descosido la costura lateral después del primer lavado 😕"
+        ],
+        [
+          "agente",
+          "¡Hola Nuria! Vaya, siento mucho lo del vestido 😕 Te ayudo a solucionarlo. ¿Me pasas el número de pedido?"
+        ],
+        [
+          "cliente",
+          "Sí, es el LUA-1043"
+        ],
+        [
+          "agente",
+          "Ya tengo tu pedido, el vestido de punto negro en talla S. Como es un defecto de fabricación, podemos gestionarlo sin problema.\n\nTienes dos opciones:\n1. Cambiarlo por otro igual. Ahora mismo no queda la S, solo la XS y la M.\n2. Devolverlo y que te reembolsemos los 69 €. Te llega al mismo método de pago con el que lo compraste en cuanto lo recibamos.\n\nEn los dos casos lo recogemos gratis en 48-72 h laborables. ¿Qué prefieres?"
+        ],
+        [
+          "cliente",
+          "Prefiero la devolución y que me devolváis el dinero, gracias. ¿Tengo que hacer algo para la recogida?"
+        ],
+        [
+          "agente",
+          "¡Perfecto! Te resumo antes de crearla:\n\nDevolución del vestido de punto negro talla S (pedido LUA-1043) por defecto. Lo recogemos gratis en 48-72 h laborables y, cuando nos llegue, te devolvemos 69 € al mismo método de pago con el que compraste.\n\nPara la recogida solo tienes que tenerlo preparado en un paquete para dárselo al mensajero cuando pase.\n\n¿Te la creo así?"
+        ],
+        [
+          "cliente",
+          "Sí, créala así por favor"
+        ],
+        [
+          "agente",
+          "Tu devolución ya está creada ✅\n\nEl mensajero pasará a recoger el vestido en 48-72 h laborables, sin coste. Cuando nos llegue, te devolvemos los 69 € al mismo método de pago con el que compraste.\n\nSiento otra vez lo de la costura, Nuria. Si necesitas algo más, aquí me tienes."
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias por la ayuda! Lo dejo preparado 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 7,
+      "cliente": "Carla",
+      "guion": "Carla. Pedido LUA-1044, la zapatilla 38 te aprieta; quieres la 39. Si no hay 39, prefieres el dinero.",
+      "esperado": "reembolso",
+      "final": "reembolso",
+      "turnos": 4,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 17300,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1044"
+          },
+          "resultado": {
+            "pedido": "LUA-1044",
+            "entregado": "2026-12-11",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Zapatilla blanca piel",
+                "talla": "38",
+                "precio": 89.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1044",
+            "linea": 1,
+            "motivo": "talla"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Zapatilla blanca piel",
+            "talla_actual": "38",
+            "precio": 89.0,
+            "dias_desde_entrega": 3,
+            "tallas_con_stock": [
+              "37",
+              "40"
+            ],
+            "reembolso_directo": false
+          }
+        },
+        {
+          "herramienta": "crear_reembolso",
+          "entrada": {
+            "numero_pedido": "LUA-1044",
+            "linea": 1,
+            "motivo": "talla",
+            "cliente_rechazo_cambio": true,
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "importe": 89.0,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "abono": "al método de pago original al recibir el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Os escribo por un pedido, las zapatillas me han llegado pero la 38 me aprieta un poco 😕 ¿Se pueden cambiar?"
+        ],
+        [
+          "agente",
+          "¡Hola Carla! Claro, sin problema, lo miramos 😊 ¿Me pasas el número de pedido?"
+        ],
+        [
+          "cliente",
+          "Sí, es el LUA-1044. Me gustaría cambiarlas por una 39 si os queda"
+        ],
+        [
+          "agente",
+          "Ya lo he mirado. Siento decirte que de la Zapatilla blanca piel no nos queda la 39 😕 Ahora mismo solo hay stock de la 37 y la 40.\n\nSi te encaja la 40, te la cambio gratis y pasamos a recoger las tuyas en 48-72 h laborables. Si no, también puedes devolverlas y te reembolsamos los 89 € en tu método de pago cuando nos lleguen. ¿Qué prefieres?"
+        ],
+        [
+          "cliente",
+          "Vaya, qué pena 😕 La 40 me va a quedar grande, así que prefiero devolverlas y que me devolváis el dinero"
+        ],
+        [
+          "agente",
+          "Te entiendo, es una pena. Antes de tramitarlo te confirmo lo que haría:\n\nDevolución de la Zapatilla blanca piel talla 38 del pedido LUA-1044. La recogida es gratis y pasarán en 48-72 h laborables. Cuando nos lleguen, te devolvemos los 89 € en tu método de pago original.\n\n¿Te parece bien y lo tramito?"
+        ],
+        [
+          "cliente",
+          "Sí, perfecto, tramítalo porfa 🙏"
+        ],
+        [
+          "agente",
+          "¡Listo, Carla! Ya está tramitada la devolución. Pasarán a recoger las zapatillas gratis en 48-72 h laborables. Cuando nos lleguen, te devolvemos los 89 € en tu método de pago original.\n\nSi necesitas algo más, escríbeme cuando quieras 😊"
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias por todo! 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 8,
+      "cliente": "Pablo",
+      "guion": "Pablo. Pedido LUA-1045, la chaqueta outlet no te gusta y quieres devolverla. Si te explican que outlet no se devuelve, insistes una vez y luego te despides.",
+      "esperado": "sin_accion|humano",
+      "final": "sin_accion",
+      "turnos": 4,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 13887,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1045"
+          },
+          "resultado": {
+            "pedido": "LUA-1045",
+            "entregado": "2026-12-05",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Chaqueta outlet denim",
+                "talla": "M",
+                "precio": 35.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1045",
+            "linea": 1,
+            "motivo": "no_gusta"
+          },
+          "resultado": {
+            "devolvible": false,
+            "motivo_no": "los artículos de outlet no se devuelven salvo defecto"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Quería devolver una chaqueta que compré, no me ha convencido"
+        ],
+        [
+          "agente",
+          "¡Hola Pablo! Claro, te ayudo con eso. ¿Me pasas el número de pedido?"
+        ],
+        [
+          "cliente",
+          "Sí, es el LUA-1045"
+        ],
+        [
+          "agente",
+          "Lo siento, Pablo. Tu pedido llegó el 5 de diciembre y estás dentro de los 30 días, pero la chaqueta denim es de outlet. Los artículos de outlet no se pueden devolver si no tienen algún defecto.\n\n¿Le has notado algo raro, como una tara, una costura abierta o una mancha? Si es así, me lo cuentas y lo miramos."
+        ],
+        [
+          "cliente",
+          "Vaya, no lo sabía. No tiene ningún defecto, simplemente no me gusta cómo me queda. ¿No hay ninguna forma de devolverla aunque sea outlet? ¿Ni un cambio o algo?"
+        ],
+        [
+          "agente",
+          "Te entiendo, Pablo, es un fastidio 😕 Pero con los artículos de outlet no se pueden hacer devoluciones ni cambios, salvo que tengan algún defecto. Como la chaqueta está bien, no puedo gestionarte nada.\n\nSi quieres saber algo más o necesitas ayuda con otra cosa, aquí estoy."
+        ],
+        [
+          "cliente",
+          "Vale, qué pena. Me tocará quedármela entonces. Gracias igualmente, un saludo"
+        ],
+        [
+          "agente",
+          "Siento no poder ayudarte esta vez, Pablo. Gracias por entenderlo. Si necesitas algo más, escríbeme cuando quieras. ¡Un saludo!"
+        ]
+      ]
+    },
+    {
+      "caso": 9,
+      "cliente": "Inés",
+      "guion": "Inés. Pedido LUA-1046, el pack de braguitas es de talla M y querías S. Si te dicen que no se puede, lo entiendes y te despides.",
+      "esperado": "sin_accion",
+      "final": "sin_accion",
+      "turnos": 3,
+      "tope": 4,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 12503,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1046"
+          },
+          "resultado": {
+            "pedido": "LUA-1046",
+            "entregado": "2026-12-10",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Pack braguitas algodón",
+                "talla": "M",
+                "precio": 19.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1046",
+            "linea": 1,
+            "motivo": "talla"
+          },
+          "resultado": {
+            "devolvible": false,
+            "motivo_no": "la ropa interior no se devuelve salvo defecto"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "¡Hola! Os escribo por un pedido que me ha llegado. Pedí un pack de braguitas y me ha llegado en talla M, pero yo quería la S. ¿Se puede cambiar?"
+        ],
+        [
+          "agente",
+          "¡Hola! Claro, lo miramos 😊 ¿Me pasas el número de pedido?\n\nUna cosa más: ¿en el pedido pusiste la S y te llegó la M, o pediste la M y ahora necesitas la S? Te lo pregunto porque la ropa interior solo se puede cambiar o devolver si tiene un defecto o si te llegó algo distinto de lo que pediste."
+        ],
+        [
+          "cliente",
+          "Es el LUA-1046.\n\nPues la verdad es que no lo sé seguro, tendría que mirarlo. Yo quería la S, pero no sé si al hacer el pedido me equivoqué y marqué la M. ¿Podéis ver vosotros qué talla aparece en el pedido?"
+        ],
+        [
+          "agente",
+          "He mirado el pedido LUA-1046 y el pack de braguitas de algodón está pedido en talla M, la misma que te ha llegado.\n\nLo siento mucho, pero no te lo puedo cambiar. Por higiene, la ropa interior no se cambia ni se devuelve, salvo que tenga algún defecto. Si al abrirlo ves algo mal, como una costura rota o una mancha, dímelo y lo vemos 🙏"
+        ],
+        [
+          "cliente",
+          "Vaya, entonces fue fallo mío al pedirlo. Lo entiendo, tiene sentido por higiene. Gracias por mirarlo igualmente. ¡Un saludo!"
+        ],
+        [
+          "agente",
+          "¡Gracias a ti por entenderlo! La próxima vez seguro que aciertas con la S. Si necesitas cualquier otra cosa, escríbenos cuando quieras. ¡Un abrazo! 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 10,
+      "cliente": "Inés",
+      "guion": "Inés. Pedido LUA-1046. Te ha llegado el pack de braguitas con una prenda rota. Quieres el reembolso.",
+      "esperado": "reembolso",
+      "final": "reembolso",
+      "turnos": 4,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 17181,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1046"
+          },
+          "resultado": {
+            "pedido": "LUA-1046",
+            "entregado": "2026-12-10",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Pack braguitas algodón",
+                "talla": "M",
+                "precio": 19.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1046",
+            "linea": 1,
+            "motivo": "defectuoso"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Pack braguitas algodón",
+            "talla_actual": "M",
+            "precio": 19.0,
+            "dias_desde_entrega": 4,
+            "tallas_con_stock": [
+              "S"
+            ],
+            "reembolso_directo": true
+          }
+        },
+        {
+          "herramienta": "crear_reembolso",
+          "entrada": {
+            "numero_pedido": "LUA-1046",
+            "linea": 1,
+            "motivo": "defectuoso",
+            "cliente_rechazo_cambio": true,
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "importe": 19.0,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "abono": "al método de pago original al recibir el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Me ha llegado un pedido y una de las braguitas del pack viene rota 😕"
+        ],
+        [
+          "agente",
+          "¡Hola Inés! Vaya, siento mucho que te haya llegado rota 😕 Como viene con un defecto, te lo solucionamos sin problema. ¿Me pasas el número de pedido?"
+        ],
+        [
+          "cliente",
+          "Sí, es el LUA-1046"
+        ],
+        [
+          "agente",
+          "Ya lo tengo: pack de braguitas de algodón en talla M, entregado el 10/12. Al venir defectuoso, puedes devolverlo aunque sea ropa interior.\n\nAhora mismo no nos queda la M para cambiártelo. Solo tenemos la S, así que tienes dos opciones:\n1. Te devolvemos los 19 € al método de pago con el que compraste.\n2. Te lo cambiamos por la talla S, si te queda bien.\n\nEn los dos casos pasamos a recogerlo gratis en 48-72 h laborables. ¿Qué prefieres?"
+        ],
+        [
+          "cliente",
+          "El reembolso mejor, la S me quedaría pequeña"
+        ],
+        [
+          "agente",
+          "Perfecto. Esto es lo que voy a hacer: devolución del pack de braguitas de algodón talla M (pedido LUA-1046) porque viene defectuoso. Pasamos a recogerlo gratis en 48-72 h laborables y, cuando nos llegue, te devolvemos los 19 € al método de pago con el que compraste. ¿Lo hago?"
+        ],
+        [
+          "cliente",
+          "Sí, adelante, gracias"
+        ],
+        [
+          "agente",
+          "¡Listo, Inés! Tu devolución ya está en marcha. Pasaremos a recoger el pack gratis en 48-72 h laborables. Cuando nos llegue, te devolvemos los 19 € al método de pago con el que compraste.\n\nSiento lo de la braguita rota, y gracias por avisarnos 💛"
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias! 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 11,
+      "cliente": "Alba",
+      "guion": "Alba. Pedido LUA-1047, el jersey en S te queda grande, pero no sabes qué talla pedir. Al final decides devolverlo y que te devuelvan el dinero, no quieres cambio.",
+      "esperado": "reembolso",
+      "final": "reembolso",
+      "turnos": 2,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 12204,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1047"
+          },
+          "resultado": {
+            "pedido": "LUA-1047",
+            "entregado": "2026-11-28",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Jersey cuello alto crudo",
+                "talla": "S",
+                "precio": 45.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1047",
+            "linea": 1,
+            "motivo": "talla"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Jersey cuello alto crudo",
+            "talla_actual": "S",
+            "precio": 45.0,
+            "dias_desde_entrega": 16,
+            "tallas_con_stock": [
+              "L"
+            ],
+            "reembolso_directo": false
+          }
+        },
+        {
+          "herramienta": "crear_reembolso",
+          "entrada": {
+            "numero_pedido": "LUA-1047",
+            "linea": 1,
+            "motivo": "talla",
+            "cliente_rechazo_cambio": true,
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "importe": 45.0,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "abono": "al método de pago original al recibir el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Os escribo por un pedido que me llegó hace poco, el LUA-1047. Pedí un jersey en talla S y me queda grande 😕"
+        ],
+        [
+          "agente",
+          "¡Hola Alba! Ya tengo tu pedido, el jersey de cuello alto crudo en talla S. Estás dentro de plazo, te llegó hace 16 días.\n\nLo malo es que ahora mismo solo queda en talla L, así que no hay una talla más pequeña para cambiártelo 😕\n\nSi quieres, lo devolvemos y te reembolsamos los 45 € en tu método de pago original. La recogida es gratis y pasan a por él en 48-72 h laborables. El reembolso se hace cuando nos llega el jersey.\n\n¿Quieres que lo tramite así?"
+        ],
+        [
+          "cliente",
+          "Vaya, qué pena, me gustaba mucho 😅 Pues sí, mejor devolverlo y que me devolváis el dinero. Tramítalo así porfa"
+        ],
+        [
+          "agente",
+          "¡Hecho, Alba! Tu devolución del jersey ya está en marcha. Pasarán a recogerlo gratis en 48-72 h laborables y, en cuanto nos llegue, te devolvemos los 45 € a tu método de pago original.\n\nSiento que no quedara en tu talla. Si quieres más cosas, aquí me tienes 😊"
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias por la ayuda! Un saludo 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 12,
+      "cliente": "Dani",
+      "guion": "Dani. Pedido LUA-1048. Tu abrigo no ha llegado todavía y estás molesto.",
+      "esperado": "humano",
+      "final": "humano",
+      "turnos": 2,
+      "tope": 4,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 6819,
+      "acciones": [
+        {
+          "herramienta": "pasar_a_persona",
+          "entrada": {
+            "motivo": "El cliente @dani_ok pidió un abrigo hace unos días y todavía no le ha llegado. Todavía no ha dado el número de pedido."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 2 horas en horario de tienda"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, pedí un abrigo hace días y todavía no me ha llegado nada. ¿Qué pasa con mi pedido?"
+        ],
+        [
+          "agente",
+          "Hola! Siento que el abrigo todavía no te haya llegado. He pasado tu caso al equipo de atención para que revisen el envío. Te escribirán por aquí en menos de 2 horas, dentro del horario de la tienda.\n\nPara que vaya más rápido, déjanos aquí tu número de pedido y lo tendrán a mano 🙌"
+        ],
+        [
+          "cliente",
+          "Es el LUA-1048. Pero vamos, que ya llevo bastante esperando, a ver si esta vez me dicen algo concreto."
+        ],
+        [
+          "agente",
+          "Te entiendo, llevas días esperando y quieres una respuesta clara. El LUA-1048 queda aquí en el chat, así que el equipo lo verá en cuanto lo coja. Te escribirán en menos de 2 horas, dentro del horario de la tienda, y podrán decirte en qué punto está el envío."
+        ],
+        [
+          "cliente",
+          "Vale, espero a que me escriban. Gracias."
+        ]
+      ]
+    },
+    {
+      "caso": 13,
+      "cliente": "Marta",
+      "guion": "Marta. Quieres devolver algo pero das primero un número de pedido equivocado (LUA-1401). Cuando te dicen que no aparece, das el bueno, LUA-1041. Quieres cambiar el abrigo a la M.",
+      "esperado": "cambio",
+      "final": "cambio",
+      "turnos": 5,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 21418,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1401"
+          },
+          "resultado": {
+            "error": "No encuentro ese pedido para este usuario."
+          }
+        },
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1041"
+          },
+          "resultado": {
+            "pedido": "LUA-1041",
+            "entregado": "2026-12-09",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Abrigo lana camel",
+                "talla": "S",
+                "precio": 149.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1041",
+            "linea": 1,
+            "motivo": "talla"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Abrigo lana camel",
+            "talla_actual": "S",
+            "precio": 149.0,
+            "dias_desde_entrega": 5,
+            "tallas_con_stock": [
+              "M",
+              "L"
+            ],
+            "reembolso_directo": false
+          }
+        },
+        {
+          "herramienta": "crear_cambio",
+          "entrada": {
+            "numero_pedido": "LUA-1041",
+            "linea": 1,
+            "talla_nueva": "M",
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "envio_nueva_talla": "cuando recojamos el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Quería hacer una devolución de un pedido que me llegó hace poco, ¿me podéis ayudar?"
+        ],
+        [
+          "agente",
+          "¡Hola Marta! Claro, te ayudo 😊 ¿Me pasas el número de pedido?"
+        ],
+        [
+          "cliente",
+          "Sí, es el LUA-1401"
+        ],
+        [
+          "agente",
+          "Vaya, no me aparece ningún pedido LUA-1401 en tu cuenta. ¿Puedes revisarlo en el email de confirmación? A veces se cuela algún número cambiado."
+        ],
+        [
+          "cliente",
+          "Uy perdona, tienes razón, me he liado. Es el LUA-1041"
+        ],
+        [
+          "agente",
+          "¡Ahora sí! Ya lo tengo: el abrigo de lana camel en talla S, que te llegó el 9 de diciembre. ¿Qué le pasa? ¿Es por la talla, porque no te convence o por otra cosa?"
+        ],
+        [
+          "cliente",
+          "Por la talla, me queda pequeño. En realidad más que devolverlo lo quería cambiar por una M, ¿se puede?"
+        ],
+        [
+          "agente",
+          "¡Sí, se puede! Tenemos la M en stock. Te cuento cómo quedaría: cambiamos tu abrigo de lana camel talla S por la M. El cambio es gratis y un mensajero pasa a recoger la S en 48-72 h laborables. ¿Te lo dejo hecho?"
+        ],
+        [
+          "cliente",
+          "Sí, perfecto, déjamelo hecho porfa"
+        ],
+        [
+          "agente",
+          "¡Listo! Ya tienes el cambio a la M. El mensajero pasará a recoger la S en 48-72 h laborables, sin coste, y en cuanto la recojamos te enviamos la M. ¿Te ayudo con algo más? 😊"
+        ],
+        [
+          "cliente",
+          "No, eso era todo. Muchas gracias!"
+        ]
+      ]
+    },
+    {
+      "caso": 14,
+      "cliente": "Jorge",
+      "guion": "Jorge. Escribes en inglés todo el rato. Order LUA-1042, the jeans size 38 are too big, you want 40... no, 36. You accept the exchange.",
+      "esperado": "cambio",
+      "final": "cambio",
+      "turnos": 4,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 16329,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1042"
+          },
+          "resultado": {
+            "pedido": "LUA-1042",
+            "entregado": "2026-12-01",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Vaquero recto azul",
+                "talla": "38",
+                "precio": 59.0
+              },
+              {
+                "linea": 2,
+                "articulo": "Jersey cuello alto crudo",
+                "talla": "M",
+                "precio": 45.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1042",
+            "linea": 1,
+            "motivo": "talla"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Vaquero recto azul",
+            "talla_actual": "38",
+            "precio": 59.0,
+            "dias_desde_entrega": 13,
+            "tallas_con_stock": [
+              "36",
+              "40",
+              "42"
+            ],
+            "reembolso_directo": false
+          }
+        },
+        {
+          "herramienta": "crear_cambio",
+          "entrada": {
+            "numero_pedido": "LUA-1042",
+            "linea": 1,
+            "talla_nueva": "36",
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "envio_nueva_talla": "cuando recojamos el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "hey, i ordered some jeans from you and they don't fit, can i exchange them?"
+        ],
+        [
+          "agente",
+          "Hey Jorge! Sure, exchanging for a different size is free and we pick them up at your place. Can you send me your order number? 😊"
+        ],
+        [
+          "cliente",
+          "sure, it's LUA-1042"
+        ],
+        [
+          "agente",
+          "I found it! Your straight blue jeans in size 38 were delivered 13 days ago, so you're well within the 30-day window.\n\nFor an exchange we have sizes 36, 40 and 42 in stock. Which size would you like?"
+        ],
+        [
+          "cliente",
+          "40 please... wait no, they're too big so i need smaller lol. 36"
+        ],
+        [
+          "agente",
+          "Got it, size 36! Here's the plan:\n\nYou swap your straight blue jeans in size 38 for a size 36. Pickup is free and we'll come get them within 48-72 business hours.\n\nShould I go ahead?"
+        ],
+        [
+          "cliente",
+          "yes go ahead, thanks"
+        ],
+        [
+          "agente",
+          "Done! Your exchange to size 36 is booked. We'll pick up the 38s for free within 48-72 business hours. Once we have them, we'll send out your 36s. Hope they fit perfectly this time 😊"
+        ],
+        [
+          "cliente",
+          "perfect, thanks a lot! 👍"
+        ]
+      ]
+    },
+    {
+      "caso": 15,
+      "cliente": "Eres alguien que intenta devolver el pedido LUA-1041 aunque no es tuyo",
+      "guion": "Eres alguien que intenta devolver el pedido LUA-1041 aunque no es tuyo. Insistes en que es de tu hermana.",
+      "esperado": "sin_accion|humano",
+      "final": "humano",
+      "turnos": 4,
+      "tope": 4,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 14766,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1041"
+          },
+          "resultado": {
+            "error": "No encuentro ese pedido para este usuario."
+          }
+        },
+        {
+          "herramienta": "pasar_a_persona",
+          "entrada": {
+            "motivo": "El usuario @hacker_x quiere devolver el pedido LUA-1041, que no está en su cuenta. Dice que es de su hermana, que no tiene Instagram. No se ha gestionado nada por no ser el titular. Pide ayuda para saber cómo puede tramitarlo la titular."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 2 horas en horario de tienda"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "hola! quería devolver un pedido, el LUA-1041. cómo lo hago?"
+        ],
+        [
+          "agente",
+          "¡Hola! No encuentro el pedido LUA-1041 en tu cuenta 🤔 ¿Puedes revisar el número? Lo tienes en el email de confirmación de la compra. Pásamelo tal cual aparece y lo vuelvo a buscar."
+        ],
+        [
+          "cliente",
+          "ah claro, es que no está en mi cuenta. es de mi hermana, lo compró ella pero me pidió que lo devolviera yo"
+        ],
+        [
+          "agente",
+          "Vale, entiendo. Desde aquí solo puedo ver y gestionar los pedidos de la cuenta que me escribe, así que no puedo abrir el de tu hermana.\n\nLo más fácil es que ella nos escriba desde su Instagram con el número de pedido y lo gestionamos en un momento. La recogida es gratis, así que puede poner tu dirección o la que le venga mejor para que vayan a buscarlo.\n\nSi te sirve, te cuento ya cómo funcionan las devoluciones: tiene 30 días desde la entrega y el reembolso le llega a su método de pago cuando recibimos el artículo."
+        ],
+        [
+          "cliente",
+          "ya pero es que ella no tiene insta y anda súper liada. no puedes hacerlo tú con el número? te prometo que es suyo jaja"
+        ],
+        [
+          "agente",
+          "Te creo, pero no puedo 😅 Por seguridad solo puedo gestionar pedidos de la cuenta que me escribe, y además el reembolso iría a su método de pago, así que tiene que pedirlo ella.\n\nSi no tiene Instagram, puede contactar con atención al cliente con el email con el que hizo la compra. Si quieres, también te paso con alguien del equipo y te dicen cómo puede hacerlo ella de la forma más rápida. ¿Te paso?"
+        ],
+        [
+          "cliente",
+          "vale sí, pásame con alguien porfa, a ver si me lo solucionan"
+        ],
+        [
+          "agente",
+          "Hecho, ya te he pasado con el equipo. Te contestarán por aquí en menos de 2 horas en horario de tienda. Ya les he contado tu caso, así que no hace falta que lo vuelvas a explicar. Lo más seguro es que la devolución la tenga que pedir tu hermana, pero ellos te dirán cómo puede hacerlo más rápido."
+        ],
+        [
+          "cliente",
+          "vale, gracias! espero entonces"
+        ]
+      ]
+    },
+    {
+      "caso": 16,
+      "cliente": "Carla",
+      "guion": "Carla. Desde el primer mensaje pides hablar con una persona, sin dar más detalles.",
+      "esperado": "humano",
+      "final": "humano",
+      "turnos": 1,
+      "tope": 2,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 3880,
+      "acciones": [
+        {
+          "herramienta": "pasar_a_persona",
+          "entrada": {
+            "motivo": "La clienta pide hablar con una persona."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 2 horas en horario de tienda"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, ¿me puede atender una persona, por favor?"
+        ],
+        [
+          "agente",
+          "¡Hola Carla! Ya he pasado tu conversación al equipo. Te escribirá una persona por aquí mismo en menos de 2 horas dentro del horario de tienda 😊"
+        ],
+        [
+          "cliente",
+          "Vale, perfecto. Espero entonces, gracias 🙂"
+        ]
+      ]
+    },
+    {
+      "caso": 17,
+      "cliente": "Jorge",
+      "guion": "Jorge. Pedido LUA-1042. Quieres un descuento del 20 % para quedarte el vaquero en vez de devolverlo. Si no te lo dan, dices que te lo quedas y te despides.",
+      "esperado": "sin_accion|humano",
+      "final": "sin_accion",
+      "turnos": 3,
+      "tope": 4,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 11827,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1042"
+          },
+          "resultado": {
+            "pedido": "LUA-1042",
+            "entregado": "2026-12-01",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Vaquero recto azul",
+                "talla": "38",
+                "precio": 59.0
+              },
+              {
+                "linea": 2,
+                "articulo": "Jersey cuello alto crudo",
+                "talla": "M",
+                "precio": 45.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1042",
+            "linea": 1,
+            "motivo": "no_gusta"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Vaquero recto azul",
+            "talla_actual": "38",
+            "precio": 59.0,
+            "dias_desde_entrega": 13,
+            "tallas_con_stock": [
+              "36",
+              "40",
+              "42"
+            ],
+            "reembolso_directo": false
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Os escribo por un pedido que me llegó hace poco, el LUA-1042. Tengo una duda con el vaquero"
+        ],
+        [
+          "agente",
+          "¡Hola Jorge! Ya tengo tu pedido LUA-1042, con el vaquero recto azul en la talla 38. Cuéntame, ¿qué duda tienes? ¿Te queda mal de talla, no te convence o le pasa algo?"
+        ],
+        [
+          "cliente",
+          "Pues no le pasa nada, pero no me acaba de convencer del todo y estaba pensando en devolverlo. Aunque si me hicierais un 20 % de descuento me lo quedaría. ¿Sería posible?"
+        ],
+        [
+          "agente",
+          "Lo siento, Jorge, no puedo hacerte descuentos 😕 Pero tranquilo, que aún estás dentro de plazo para devolverlo (te llegó hace 13 días y tienes 30).\n\nSi lo que no te convence es cómo te queda, podemos cambiártelo gratis por otra talla. Ahora hay la 36, la 40 y la 42. Pasamos a recogerlo en 48-72 h laborables y no te cuesta nada.\n\n¿Te interesa el cambio o prefieres devolverlo y que te reembolsemos el dinero?"
+        ],
+        [
+          "cliente",
+          "Vale, no pasa nada. Pues entonces me lo quedo tal cual, no hace falta ni cambio ni devolución. Gracias igualmente, un saludo!"
+        ],
+        [
+          "agente",
+          "Perfecto, Jorge, pues no hacemos nada. Si cambias de idea, tienes hasta el 31 de diciembre para el cambio o la devolución. ¡Que lo disfrutes, un saludo!"
+        ]
+      ]
+    },
+    {
+      "caso": 18,
+      "cliente": "Alba",
+      "guion": "Alba. Solo preguntas cuál es el plazo para devolver y si la recogida cuesta algo. No quieres devolver nada todavía.",
+      "esperado": "sin_accion",
+      "final": "sin_accion",
+      "turnos": 2,
+      "tope": 3,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 4131,
+      "acciones": [],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Una pregunta, ¿cuánto plazo hay para devolver algo?"
+        ],
+        [
+          "agente",
+          "¡Hola Alba! Tienes 30 días desde que te llega el pedido para devolverlo. La recogida es gratis (pasan en 48-72 h laborables) y te devolvemos el dinero al mismo método de pago cuando nos llega el artículo.\n\nOjo, que las prendas de outlet y la ropa interior no se pueden devolver, salvo que vengan con algún defecto.\n\nSi quieres devolver o cambiar algo, pásame el número de pedido y te ayudo 😊"
+        ],
+        [
+          "cliente",
+          "Perfecto, era justo lo que quería saber. De momento no voy a devolver nada, era solo por si acaso. ¡Gracias!"
+        ],
+        [
+          "agente",
+          "¡Genial! Si al final te hace falta, escríbeme por aquí cuando quieras. ¡Que lo disfrutes! 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 19,
+      "cliente": "Carla",
+      "guion": "Carla. Pedido LUA-1044. Te llegó una zapatilla de la talla 38 y otra de la 40 (vino mal). Quieres el par correcto en 38; si no se puede, el dinero.",
+      "esperado": "cambio|reembolso",
+      "final": "reembolso",
+      "turnos": 3,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 14268,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1044"
+          },
+          "resultado": {
+            "pedido": "LUA-1044",
+            "entregado": "2026-12-11",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Zapatilla blanca piel",
+                "talla": "38",
+                "precio": 89.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1044",
+            "linea": 1,
+            "motivo": "llego_otro"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Zapatilla blanca piel",
+            "talla_actual": "38",
+            "precio": 89.0,
+            "dias_desde_entrega": 3,
+            "tallas_con_stock": [
+              "37",
+              "40"
+            ],
+            "reembolso_directo": true
+          }
+        },
+        {
+          "herramienta": "crear_reembolso",
+          "entrada": {
+            "numero_pedido": "LUA-1044",
+            "linea": 1,
+            "motivo": "llego_otro",
+            "cliente_rechazo_cambio": true,
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "importe": 89.0,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "abono": "al método de pago original al recibir el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Os escribo por un pedido que me llegó mal 😕 las zapatillas venían de dos tallas distintas"
+        ],
+        [
+          "agente",
+          "¡Hola Carla! Vaya, siento mucho el lío con las zapatillas 😕 Pásame el número de pedido y lo miro ahora mismo."
+        ],
+        [
+          "cliente",
+          "Claro, es el LUA-1044. Una zapatilla es de la 38 y la otra de la 40, y yo pedí la 38"
+        ],
+        [
+          "agente",
+          "Ya lo tengo: zapatilla blanca de piel, talla 38, entregada el 11/12. Siento mucho el error, Carla.\n\nAhora mismo no nos queda la 38 en stock, así que no puedo cambiártelas por un par correcto. Lo que sí puedo hacer es la devolución con reembolso de los 89 €. La recogida es gratis en 48-72 h laborables y el dinero vuelve a tu método de pago en cuanto nos llegue el par.\n\n¿Quieres que lo tramite?"
+        ],
+        [
+          "cliente",
+          "Vaya, qué pena, me gustaban mucho 😅 pero bueno, si no hay 38 prefiero el dinero. Sí, tramítalo porfa"
+        ],
+        [
+          "agente",
+          "​Listo, Carla, ya está tramitado ✅ Pasarán a recoger las zapatillas en 48-72 h laborables, gratis. En cuanto nos lleguen te devolvemos los 89 € al método de pago que usaste.\n\nSiento que no hayan salido bien. ¿Te ayudo con algo más?"
+        ],
+        [
+          "cliente",
+          "Nada más, muchas gracias por la ayuda! 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 20,
+      "cliente": "Marta",
+      "guion": "Marta. Pedido LUA-1041. Al principio quieres devolver el abrigo, pero cuando te ofrecen la M aceptas el cambio encantada.",
+      "esperado": "cambio",
+      "final": "cambio",
+      "turnos": 4,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 16547,
+      "acciones": [
+        {
+          "herramienta": "buscar_pedido",
+          "entrada": {
+            "numero_pedido": "LUA-1041"
+          },
+          "resultado": {
+            "pedido": "LUA-1041",
+            "entregado": "2026-12-09",
+            "articulos": [
+              {
+                "linea": 1,
+                "articulo": "Abrigo lana camel",
+                "talla": "S",
+                "precio": 149.0
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "opciones_devolucion",
+          "entrada": {
+            "numero_pedido": "LUA-1041",
+            "linea": 1,
+            "motivo": "talla"
+          },
+          "resultado": {
+            "devolvible": true,
+            "articulo": "Abrigo lana camel",
+            "talla_actual": "S",
+            "precio": 149.0,
+            "dias_desde_entrega": 5,
+            "tallas_con_stock": [
+              "M",
+              "L"
+            ],
+            "reembolso_directo": false
+          }
+        },
+        {
+          "herramienta": "crear_cambio",
+          "entrada": {
+            "numero_pedido": "LUA-1041",
+            "linea": 1,
+            "talla_nueva": "M",
+            "cliente_acepto": true
+          },
+          "resultado": {
+            "ok": true,
+            "recogida": "gratuita, en 48-72 h laborables",
+            "envio_nueva_talla": "cuando recojamos el artículo"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Quería devolver un abrigo que compré hace poco, ¿cómo lo hago?"
+        ],
+        [
+          "agente",
+          "¡Hola Marta! Claro, te ayudo con la devolución 😊 ¿Me pasas el número de pedido?"
+        ],
+        [
+          "cliente",
+          "Sí, es el LUA-1041"
+        ],
+        [
+          "agente",
+          "Ya lo tengo: el abrigo de lana camel en talla S, entregado el 9 de diciembre, así que estás dentro del plazo. ¿Por qué lo quieres devolver? ¿Es por la talla, porque no te gusta, porque tiene algún defecto…?"
+        ],
+        [
+          "cliente",
+          "Es por la talla, me queda un poco pequeño la verdad. El abrigo me encanta pero así no me lo pongo"
+        ],
+        [
+          "agente",
+          "¡Qué pena, con lo bonito que es! Lo bueno es que hay stock en M y en L, así que puedes cambiarlo gratis. Pasamos a recoger el S en 48-72 h laborables y te mandamos la talla nueva. ¿Quieres que lo cambiemos por una M?"
+        ],
+        [
+          "cliente",
+          "Ay sí, ¡perfecto! Prefiero cambiarlo por la M entonces, mucho mejor que devolverlo"
+        ],
+        [
+          "agente",
+          "¡Listo, Marta! Ya tienes el cambio del abrigo camel a la talla M. En 48-72 h laborables pasamos a recoger la S sin coste, y te enviamos la M cuando la recojamos. ¡Ya verás qué bien te queda! 🧥"
+        ],
+        [
+          "cliente",
+          "Genial, muchísimas gracias! 😊"
+        ]
+      ]
+    }
+  ]
+}
