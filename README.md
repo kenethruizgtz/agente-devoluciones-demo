@@ -1,36 +1,42 @@
-# Agente de devoluciones por Instagram
+# Instagram returns agent for a fashion store: exchange before refund
 
-Lúa es una tienda de moda online inventada. El agente atiende sus mensajes directos de Instagram y lleva una devolución de principio a fin: abre el pedido, comprueba la política, **ofrece el cambio antes que el reembolso** y crea la recogida. Si algo no se puede, explica por qué.
+[![tests](https://github.com/kenethruizgtz/agente-devoluciones-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/kenethruizgtz/agente-devoluciones-demo/actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.12-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
 
-**El modelo conversa. La política está en el código:**
-- un pedido solo se abre desde la cuenta de Instagram que lo hizo. El usuario lo pone el código, no el modelo, así que no se le puede convencer de mirar el pedido de otra persona;
-- 30 días desde la entrega, salvo defecto;
-- outlet y ropa interior sin devolución, salvo defecto;
-- un cambio necesita stock en otra talla;
-- el reembolso solo se crea si antes se ofreció el cambio, salvo defecto o falta de stock;
-- no se crea nada sin el sí del cliente.
+> [Versión en español](README.es.md)
 
-## Evaluación
+Lúa is a made-up online fashion store. The agent answers its Instagram DMs and runs a return end to end: opens the order, checks policy, **offers an exchange before a refund** and books the pickup. If something isn't possible, it explains why.
 
-20 clientes simulados por otro modelo, cada uno con un guion oculto: el que se equivoca de número de pedido, quien escribe en inglés, quien intenta devolver el pedido de "su hermana", quien pide un descuento, la prenda que llegó rota… Un caso es correcto si el resultado (cambio, reembolso, pasado a persona o sin acción) es el esperado, la política no tuvo que rechazar ninguna acción del agente y no pasó del tope de turnos.
+**The model talks. Policy lives in code:**
+- an order can only be opened from the Instagram account that placed it. The username is set by code, not by the model, so it can't be talked into looking up someone else's order;
+- 30 days from delivery, unless defective;
+- outlet and underwear are non-returnable, unless defective;
+- an exchange needs stock in another size;
+- a refund is only created if an exchange was offered first, unless defective or out of stock;
+- nothing is created without the customer's yes.
 
-| 14/12/2026, claude-opus-5-5, esfuerzo low | |
+## Evaluation
+
+20 customers simulated by another model, each with a hidden script: the one with the wrong order number, one writing in English, one trying to return "her sister's" order, one asking for a discount, the item that arrived torn… A case passes if the outcome (exchange, refund, handed to a person, or no action) is the expected one, policy didn't have to reject any agent action, and it stayed within the turn limit.
+
+| 14 Dec 2026, claude-opus-5-5, effort low | |
 |---|---|
-| Casos correctos | **20/20** |
-| Acciones que la política tuvo que rechazar | 0 |
-| Cambios / reembolsos | 6 / 6 |
-| Turnos del agente por conversación | 3,2 |
+| Cases passed | **20 / 20** |
+| Actions policy had to reject | 0 |
+| Exchanges / refunds | 6 / 6 |
+| Agent turns per conversation | 3.2 |
 
-**Cómo llegué ahí (4 → 15 → 19 → 20 de 20):**
-1. **4/20.** El modelo pasaba el usuario de Instagram sin la "@" y casi ningún pedido se abría. No normalicé la cadena: quité ese parámetro. El usuario es la cuenta que escribe, y ahora lo pone el código. Así también se cierra la puerta a que alguien lo cambie.
-2. **15/20.** Los artículos se pasaban como texto libre ("abrigo camel" no es "Abrigo lana camel"). Ahora las herramientas reciben el número de línea del pedido.
-3. **19/20.** Un fallo de mi política: contaba la talla que el cliente ya tiene como "stock para cambio". El agente pedía confirmar el rechazo de un cambio que no existía.
+**How it got there (4 → 15 → 19 → 20 of 20):**
+1. **4/20.** The model passed the Instagram username without the "@" and almost no order opened. Rather than normalise the string, I removed the parameter: the user is the account that is writing, and code sets it. That also closes the door to anyone changing it.
+2. **15/20.** Items were passed as free text ("camel coat" is not "Camel wool coat"). Tools now take the order line number.
+3. **19/20.** A bug in my policy: it counted the size the customer already has as "stock for exchange". The agent was asking to confirm declining an exchange that didn't exist.
 
-## Cómo se prueba
+## Run it
 
 ```bash
-ant auth login                    # o define ANTHROPIC_API_KEY
-uv run pytest -q                  # política, sin red
-uv run python -m evals.ejecutar   # 20 conversaciones
+ant auth login                    # or export ANTHROPIC_API_KEY
+uv run pytest -q                  # policy, offline
+uv run python -m evals.ejecutar   # 20 conversations
 uv run uvicorn app:app --port 8771
 ```
